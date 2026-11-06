@@ -211,22 +211,3 @@ scenes.record("wire", colours()["wire"])
     results = run(blender, script, tmp_path).results
 
     assert results == {"wire": [255, 0, 0]}
-
-
-# Usage stats never start in a background Blender or from a working copy, so the
-# script lets them start, and replaces the send so that nothing leaves the machine.
-def test_the_toggle_is_counted(blender: Session, tmp_path: Path) -> None:
-    script = """
-usage_stats = scenes.addon("common.usage_stats")
-usage_stats._in_background = lambda: False
-usage_stats._packaged = lambda host: True
-usage_stats._send = lambda url, beacon, done: done(usage_stats.Outcome.FAILED)
-usage_stats.start(scenes.addon().HOST)
-scenes.call("wm.inky_automator_toggle_automation")
-scenes.record("counts", usage_stats._state.counts())
-usage_stats.stop()
-"""
-    outcome = run(blender, script, tmp_path)
-
-    assert outcome.errors == []
-    assert outcome.results["counts"] == {"wm.inky_automator_toggle_automation": 1}

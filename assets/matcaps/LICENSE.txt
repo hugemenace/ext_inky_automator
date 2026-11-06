@@ -1,0 +1,2 @@
+inky-default.exr is a copy of clay_green.exr, one of the matcaps that
+ships with Blender. Blender's matcaps are licensed as CC0 or public domain.
