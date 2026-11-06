@@ -1,0 +1,24 @@
+schema_version = "1.0.0"
+
+id = "inky_automator"
+version = "1.0.0"
+name = "Inky Automator"
+tagline = "Inky's viewport defaults and adaptive theme colours"
+maintainer = "Huge Menace <hello@hugemenace.co>"
+type = "add-on"
+
+website = "https://extensions.hugemenace.co/inky"
+
+tags = ["3D View", "User Interface"]
+
+blender_version_min = "4.5.0"
+
+license = [
+  "SPDX:GPL-3.0-or-later",
+]
+
+copyright = ["2026 Tristan S. & Ian J. (Huge Menace)"]
+
+[permissions]
+files = "Install the Inky matcap"
+network = "Send anonymous usage stats"
