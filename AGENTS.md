@@ -1,0 +1,82 @@
+# Inky Automator
+
+A companion add-on for the Inky theme, in pure Python with no native module. It does two things:
+
+- **Configure**, an operator that sets the viewport settings a theme file cannot hold: the matcap, cavity and overlays of every 3D Viewport in the open file.
+- **Theme automation**, which changes a few of the 3D Viewport's theme colours as the mode, the wireframe overlay and the shading change, and puts Inky's own colours back when it is turned off.
+
+Both are in the 3D Viewport sidebar's Inky tab and in the preferences' General tab. The add-on never installs or applies the theme, and does not check that Inky is the current theme.
+
+The shared conventions in `tooling/agents/conventions.md` apply here too. Read them before changing anything:
+
+@tooling/agents/conventions.md
+
+
+## Layout
+
+```
+ext_inky_automator/
+├── __init__.py               METADATA and HOST, then the common.bootstrap call
+├── blender_manifest.toml
+├── ext.toml                  year and the files the zip includes
+├── assets/matcaps/           inky-default.exr, and the licence of the Blender matcap it copies
+├── modules/
+│   ├── config/               Inky's colours, the viewport settings Configure sets, the panel's tab and the
+│   │                         preferences' labels, descriptions and defaults
+│   ├── preferences/          InkyAutomatorPreferences, with its General and About tabs, and the usage stats setting
+│   ├── lib/                  the theme rules, the theme writer and the matcap installer
+│   ├── automation/           theme automation's handlers and subscriptions, and its toggle operator
+│   ├── configure/            the Configure operator
+│   └── ui/                   the sidebar panel
+├── tests/                    pytest, including the Blender tests
+├── common/                   ← ext_common (submodule)
+└── tooling/                  ← ext_tooling (submodule, never shipped)
+```
+
+The feature groups are `automation`, `configure` and `ui`. They keep the default `ORDER` of 0.
+
+
+## Rules for This Repository
+
+- **Inky's colours are copied from Inky.** `config/theme.py` holds the `#rrggbb` values Inky's build writes for the `shadow`, `text_dim` and `white` tokens, and `INKY_VALUES`, the colours Inky's template gives `wire`, `wire_edit` and `vertex`. If Inky changes any of them, change them here too.
+- **Theme code stays in this add-on**, not in `common`, since no other add-on is expected to change Blender's theme.
+- **`lib/theme_rules.py` and `lib/themes.py` import nothing from Blender or from the rest of the add-on**, so pytest loads them from their files through `tests/module_files.py`. The rules return a shade for each setting, `SHADOW`, `TEXT_DIM` or `INKY`, and `automation` maps each shade to its colour.
+- **Every operator idname, panel and preference name is permanent.** See Compatibility in the conventions. The matcap's file name, `inky-default.exr`, is permanent too, because every `.blend` file that uses it stores the name as `shading.studio_light`. A new version of the matcap replaces the file's contents under the same name.
+- **The panel's tab is `config.panels.SIDEBAR_TAB`**, "Inky", not `common.ui.sidebar_tab`, which gives the add-on's full name. The tab is named after the theme, so that another Inky add-on can share it.
+
+
+## Testing
+
+- **pytest without Blender** covers every row of the theme rules, and the theme writer with a fake theme and preferences.
+- **The Blender tests** (`tests/test_blender_*.py`) zip the working tree as `package.py` would, install it into a throwaway profile on each of `BLENDER_MIN` and `BLENDER_LATEST`, and run each test's script in a background Blender, through `ext_tooling`'s harness (see the conventions). They cover the theme writer against Blender's own theme, each mode's colours, the wireframe overlay and Wireframe shading, subscribing again after a file loads, `is_dirty`, the toggle, disabling the add-on, Configure on every 3D Viewport of the factory startup, the matcap install, a failed install, the panel and preference tabs drawing, and the usage stats.
+- **Background Blender runs no msgbus callbacks and no timers**, so the tests call `update()` where those would.
+- **The profile is shared** by every test on one Blender. Its config folder is emptied before each run, but its datafiles and usage stats file are not. So the matcap test removes the installed matcap first, and one test counts both operators.
+- **Snapshots.** `tests/snapshots/registration.json` holds everything the add-on registers. If a change is intended, rewrite it with `EXT_UPDATE_SNAPSHOTS=1` and check the diff.
+- **Checked by hand** in a running Blender: switching workspaces and toggling the wireframe overlay from the interface, and how the colours look on meshes, curves and lattices in each state.
+
+
+## How the Modules Fit Together
+
+### Theme Automation
+
+- **Starting and stopping.** `automation/theme_automation.py`'s `set_enabled()` starts and stops automation. The group's `register` starts it if the `automate_theme` preference is on, and `unregister` stops it. The preference's update callback imports the module inside the function and calls `set_enabled()`. The `preferences` group can't start it itself: on Reload Scripts it registers before `lib` reloads, so it would run `lib`'s old code.
+- **The triggers** all call `update()`:
+  - the `depsgraph_update_post` handler, which runs on every mode switch;
+  - msgbus subscriptions to the wireframe overlay, the shading type and the window's workspace, which change no depsgraph data. A switch between two workspaces in the same mode only changes `Window.workspace`;
+  - the `load_post` handler, which subscribes again, because Blender clears every subscription when a file loads;
+  - a one-shot timer when automation starts, because the context has no mode while an add-on registers.
+- **`update()`** reads `context.mode` and each 3D Viewport of the window's screen, resolves them with `lib/theme_rules.py`, and writes the colours with `lib/themes.py`. It keeps no last state: the depsgraph handler runs often, but the writer sets nothing unless a colour's bytes differ, because Blender stores each channel of a theme colour as a byte.
+- **The rules.** `wire_edit` and `vertex` are `SHADOW` in mesh Edit Mode, `TEXT_DIM` in the curve, surface, curves and lattice Edit Modes, and Inky's own colour in every other mode. `wire` is `SHADOW` if any viewport draws the wireframe overlay over surfaces, in Solid, Material Preview or Rendered shading, and `TEXT_DIM` otherwise.
+- **Saving.** Setting a theme colour marks the preferences as changed, and Blender then saves them if auto-save is on. `update()` writes with `mark_changed=False`, which sets `is_dirty` back, so automation's colours alone never cause a save. If something else changes the preferences, Blender saves automation's colours with them, including when Blender quits, since it saves the preferences before it disables add-ons. So stopping automation writes Inky's colours with `mark_changed=True`, and Blender saves those instead.
+- **Stopping** removes the handlers, the subscriptions and the timer, then writes Inky's colours. It does nothing if automation is not running, so disabling the add-on with automation off keeps any colours the user set.
+
+### Configure
+
+- **The matcap.** `lib/matcaps.py` copies `assets/matcaps/inky-default.exr` into the user's `studiolights/matcap` folder and refreshes the studio lights, if the matcap is missing, not listed, or different from the shipped file. Blender's own install operator is not used, because over an installed matcap it adds a second entry, which shows the old image until Blender restarts. If the install fails, the error goes through `common.errors`, and Configure sets everything but the lighting and the matcap.
+- **The settings** are the tables in `config/viewport.py`. Configure sets them on every 3D Viewport space in every screen, including one an area keeps while it shows another editor.
+- **The matcap is set in Solid shading.** `studio_light` only lists matcaps in Solid shading, and only while `light` is `MATCAP`, so `light` comes first in the table, and each viewport is switched to Solid while its shading is set, then back. Outside Solid shading, `studio_light` reads as the viewport's HDRI.
+- **Afterwards** Configure reports in the status bar that saving the startup file keeps the settings for new files. Blender does not undo changes to screens, so Configure is not undoable.
+
+### The Panel
+
+`VIEW3D_PT_inky_automator` draws Configure, and the toggle operator pressed while automation is on. The toggle is an operator rather than the preference itself, so that the usage stats count it. The panel's `poll` reads `show_sidebar_panel`, so turning that preference off hides the panel, and the Inky tab with it.
