@@ -43,6 +43,11 @@
       "name": "Send anonymous usage stats",
       "type": "BOOLEAN"
     },
+    "show_sidebar_panel": {
+      "default": true,
+      "name": "Show in the Sidebar",
+      "type": "BOOLEAN"
+    },
     "tab": {
       "default": "GENERAL",
       "items": [

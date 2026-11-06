@@ -26,6 +26,7 @@ from ... import HOST
 from .tabs import TABS
 from ...common import ui
 from ...common.host import package
+from ..config import panels as panels_config
 from ..config import automation as automation_config
 from ...common.preference_store import PreferenceStore
 from ...common.usage_stats import UsageStatsPreferences
@@ -47,6 +48,12 @@ class InkyAutomatorPreferences(UsageStatsPreferences, bpy.types.AddonPreferences
         description=automation_config.AUTOMATION_DESCRIPTION,
         default=automation_config.AUTOMATION_DEFAULT,
         update=_update_automate_theme,
+    )
+
+    show_sidebar_panel: BoolProperty(
+        name=panels_config.SIDEBAR_PANEL_LABEL,
+        description=panels_config.SIDEBAR_PANEL_DESCRIPTION,
+        default=panels_config.SIDEBAR_PANEL_DEFAULT,
     )
 
     def draw(self, context: Context) -> None:

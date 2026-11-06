@@ -34,6 +34,10 @@ class VIEW3D_PT_inky_automator(Panel):
     bl_region_type = "UI"
     bl_category = SIDEBAR_TAB
 
+    @classmethod
+    def poll(cls, context: Context) -> bool:
+        return get_preferences(InkyAutomatorPreferences).show_sidebar_panel
+
     def draw(self, context: Context) -> None:
         layout = cast(UILayout, self.layout)
 
