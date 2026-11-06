@@ -26,8 +26,15 @@ from ... import HOST
 from .tabs import TABS
 from ...common import ui
 from ...common.host import package
+from ..config import automation as automation_config
 from ...common.preference_store import PreferenceStore
 from ...common.usage_stats import UsageStatsPreferences
+
+
+def _update_automate_theme(self: "InkyAutomatorPreferences", context: Context) -> None:
+    from ..automation import theme_automation
+
+    theme_automation.set_enabled(self.automate_theme)
 
 
 class InkyAutomatorPreferences(UsageStatsPreferences, bpy.types.AddonPreferences):
@@ -36,12 +43,10 @@ class InkyAutomatorPreferences(UsageStatsPreferences, bpy.types.AddonPreferences
     tab: ui.tab_property(TABS)
 
     automate_theme: BoolProperty(
-        name="Theme Automation",
-        description=(
-            "Dynamically change Blender's theme colors based on your working context. When off, Inky's static "
-            "defaults are used"
-        ),
-        default=True,
+        name=automation_config.AUTOMATION_LABEL,
+        description=automation_config.AUTOMATION_DESCRIPTION,
+        default=automation_config.AUTOMATION_DEFAULT,
+        update=_update_automate_theme,
     )
 
     def draw(self, context: Context) -> None:
