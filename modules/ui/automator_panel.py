@@ -1,0 +1,64 @@
+#
+#     ▗ ▐▖  ▂▏  ▃▅ ▄▇▛▀▔
+#    ▕█▁█▏▟▘▓▌▗▓▀▁ █▙▅▏
+#    ▟█▜▓▕█▕█▘▓▘▝▒▏█▒▃▄▖ ▂           ▁  ▂▂▃▅▆▇▛
+#    ▟▌▟▌▕█▓▀ ▜▅▆▛ ▀▀▔▔ ▟▓▏  ▅▅   ▄▇█▓▀▐██▛▀▀▔
+#    ▔▏▓▘▕▃   ▁▂▂▄▄ ▃  ▗█▛  ▟█▓ ▕██▀▔  ▓█▂▃▖
+#   ▗▆▖  ▓█▏▗▇█▒▛▀▔▐█▙ ▟▓▏ ▟█▜█▂▟█▏    ██▀▀▔
+#   ███▏▟██▏▟█▒▂▂  ▓██▌█▛▗▆███▒▛▜█▄▂▂▃▃█▙▄▄▄▄▏
+#  ▗██▒▓███▏██▓▛▘ ▕█████▌▐█▀▔▐█▙ ▀▜▓▛▀▔▀▀▀▀▔▔
+#  ▟█▘██▛▓█▏█▙▂▂▃▃▕██░██▏▝▘  ▕██
+#  █▌ ▝▘ ██▏▜▛▛▀▀▔ ▔▔ ▐█▏
+#  ▝▏    ▜█▖
+#        ▝█▏
+#
+# Inky Automator: Inky's viewport defaults and adaptive theme colours
+# Copyright (C) 2026 Tristan S. & Ian J. (Huge Menace)
+# ~~~
+
+
+import bpy
+
+from typing import cast
+from bpy.types import Panel, Context, UILayout
+
+from ...common.preferences import get_preferences
+from ..config.panels import SIDEBAR_TAB, ACTION_BUTTON_SCALE
+from ..preferences.preferences import InkyAutomatorPreferences
+
+
+class VIEW3D_PT_inky_automator(Panel):
+    bl_idname = "VIEW3D_PT_inky_automator"
+    bl_label = "Automator"
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "UI"
+    bl_category = SIDEBAR_TAB
+
+    def draw(self, context: Context) -> None:
+        layout = cast(UILayout, self.layout)
+
+        row = layout.row()
+        row.scale_y = ACTION_BUTTON_SCALE
+        row.operator("view3d.inky_automator_configure", icon="SHADING_SOLID")
+
+        layout.separator(factor=0.5)
+        layout.operator(
+            "wm.inky_automator_toggle_automation",
+            icon="COLOR",
+            depress=get_preferences(InkyAutomatorPreferences).automate_theme,
+        )
+
+
+CLASSES: tuple[type[Panel], ...] = (
+    VIEW3D_PT_inky_automator,
+)
+
+
+def register() -> None:
+    for cls in CLASSES:
+        bpy.utils.register_class(cls)
+
+
+def unregister() -> None:
+    for cls in reversed(CLASSES):
+        bpy.utils.unregister_class(cls)

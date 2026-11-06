@@ -1,0 +1,56 @@
+{
+  "classes": {
+    "VIEW3D_OT_inky_automator_configure": {
+      "bl_description": "Set Inky's matcap, cavity and overlays in every 3D Viewport of this file",
+      "bl_idname": "view3d.inky_automator_configure",
+      "bl_label": "Configure",
+      "bl_options": [
+        "REGISTER"
+      ],
+      "properties": {}
+    },
+    "VIEW3D_PT_inky_automator": {
+      "bl_category": "Inky",
+      "bl_idname": "VIEW3D_PT_inky_automator",
+      "bl_label": "Automator",
+      "bl_region_type": "UI",
+      "bl_space_type": "VIEW_3D",
+      "properties": {}
+    },
+    "WM_OT_inky_automator_toggle_automation": {
+      "bl_description": "Dynamically change Blender's theme colors based on your working context. When off, Inky's static defaults are used",
+      "bl_idname": "wm.inky_automator_toggle_automation",
+      "bl_label": "Theme Automation",
+      "properties": {}
+    }
+  },
+  "handlers": {
+    "depsgraph_update_post": [
+      "modules.automation.theme_automation._on_depsgraph_update"
+    ],
+    "load_post": [
+      "modules.automation.theme_automation._on_load"
+    ]
+  },
+  "preferences": {
+    "automate_theme": {
+      "default": true,
+      "name": "Theme Automation",
+      "type": "BOOLEAN"
+    },
+    "send_usage_stats": {
+      "default": true,
+      "name": "Send anonymous usage stats",
+      "type": "BOOLEAN"
+    },
+    "tab": {
+      "default": "GENERAL",
+      "items": [
+        "GENERAL",
+        "ABOUT"
+      ],
+      "name": "Tab",
+      "type": "ENUM"
+    }
+  }
+}
