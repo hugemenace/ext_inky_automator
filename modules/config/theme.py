@@ -28,3 +28,6 @@ INKY_VALUES = {
     "wire_edit": SHADOW,
     "vertex": SHADOW,
 }
+
+# The colour Inky's theme gives the 3D Viewport's `face_front`.
+FACE_FRONT = "#0000ff80"

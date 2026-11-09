@@ -11,6 +11,7 @@ Inky Automator is a companion add-on for the [Inky](https://extensions.hugemenac
 - Wire and vertex colours that change with the mode, so curves and lattices stay visible in Edit Mode while meshes keep their dark wires
 - Wire colours that follow the wireframe overlay and Wireframe shading in Object Mode
 - Theme automation that can be turned off, putting Inky's own colours back
+- Quick display settings in the sidebar: show or hide the blue front faces of the Face Orientation overlay, set the cavity to Low, Medium or High, and change how much node links curve
 - A sidebar tab that can be hidden once you're set up
 
 ## Requirements
@@ -54,6 +55,7 @@ Open the 3D Viewport's sidebar (**N**) and choose the **Inky** tab.
 
 - **Configure** sets every 3D Viewport in the open file. To start new files with the same settings, save the startup file afterwards with **File › Defaults › Save Startup File**.
 - **Theme Automation** turns the adaptive colours on or off. It is on when you first install Inky Automator.
+- Below them, **Front Faces**, **Cavity** and **Noodle Curving** change the theme and viewports straight away, and always show what is currently set. Front Faces only hides the front faces' colour: back faces still show in red. Cavity sets every 3D Viewport in the file.
 
 Both are also on the **General** tab of the add-on's preferences, where **Show in the Sidebar** hides the Inky tab once you no longer need it.
 

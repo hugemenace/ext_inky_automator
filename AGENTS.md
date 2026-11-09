@@ -5,7 +5,7 @@ A companion add-on for the Inky theme, in pure Python with no native module. It 
 - **Configure**, an operator that sets the viewport settings a theme file cannot hold: the matcap, cavity and overlays of every 3D Viewport in the open file.
 - **Theme automation**, which changes a few of the 3D Viewport's theme colours as the mode, the wireframe overlay and the shading change, and puts Inky's own colours back when it is turned off.
 
-Both are in the 3D Viewport sidebar's Inky tab and in the preferences' General tab. The add-on never installs or applies the theme, and does not check that Inky is the current theme.
+Both are in the 3D Viewport sidebar's Inky tab and in the preferences' General tab. The sidebar tab also has three display settings, which change the theme and the viewports as soon as they are set: front faces in the Face Orientation overlay, the cavity's strength, and the curve of node editor links. The add-on never installs or applies the theme, and does not check that Inky is the current theme.
 
 The shared conventions in `tooling/agents/conventions.md` apply here too. Read them before changing anything:
 
@@ -21,10 +21,11 @@ ext_inky_automator/
 ├── ext.toml                  year and the files the zip includes
 ├── assets/matcaps/           inky-default.exr, and the licence of the Blender matcap it copies
 ├── modules/
-│   ├── config/               Inky's colours, the viewport settings Configure sets, the panel's tab and the
-│   │                         preferences' labels, descriptions and defaults
+│   ├── config/               Inky's colours, the viewport settings Configure sets, the cavity levels, the panel's
+│   │                         tab and the preferences' labels, descriptions and defaults
 │   ├── preferences/          InkyAutomatorPreferences, with its General and About tabs, and the usage stats setting
-│   ├── lib/                  the theme rules, the theme writer and the matcap installer
+│   ├── lib/                  the theme rules, the theme writer, the matcap installer, the 3D Viewport spaces and
+│   │                         the display settings' theme and cavity accessors
 │   ├── automation/           theme automation's handlers and subscriptions, and its toggle operator
 │   ├── configure/            the Configure operator
 │   └── ui/                   the sidebar panel
@@ -38,7 +39,7 @@ The feature groups are `automation`, `configure` and `ui`. They keep the default
 
 ## Rules for This Repository
 
-- **Inky's colours are copied from Inky.** `config/theme.py` holds the `#rrggbb` values Inky's build writes for the `shadow`, `text_dim` and `white` tokens, and `INKY_VALUES`, the colours Inky's template gives `wire`, `wire_edit` and `vertex`. If Inky changes any of them, change them here too.
+- **Inky's colours are copied from Inky.** `config/theme.py` holds the `#rrggbb` values Inky's build writes for the `shadow`, `text_dim` and `white` tokens, `INKY_VALUES`, the colours Inky's template gives `wire`, `wire_edit` and `vertex`, and `FACE_FRONT`, the colour it gives `face_front`. If Inky changes any of them, change them here too.
 - **Theme code stays in this add-on**, not in `common`, since no other add-on is expected to change Blender's theme.
 - **`lib/theme_rules.py` and `lib/themes.py` import nothing from Blender or from the rest of the add-on**, so pytest loads them from their files through `tests/module_files.py`. The rules return a shade for each setting, `SHADOW`, `TEXT_DIM` or `INKY`, and `automation` maps each shade to its colour.
 - **Every operator idname, panel and preference name is permanent.** See Compatibility in the conventions. The matcap's file name, `inky-default.exr`, is permanent too, because every `.blend` file that uses it stores the name as `shading.studio_light`. A new version of the matcap replaces the file's contents under the same name.
@@ -48,11 +49,11 @@ The feature groups are `automation`, `configure` and `ui`. They keep the default
 ## Testing
 
 - **pytest without Blender** covers every row of the theme rules, and the theme writer with a fake theme and preferences.
-- **The Blender tests** (`tests/test_blender_*.py`) zip the working tree as `package.py` would, install it into a throwaway profile on each of `BLENDER_MIN` and `BLENDER_LATEST`, and run each test's script in a background Blender, through `ext_tooling`'s harness (see the conventions). They cover the theme writer against Blender's own theme, each mode's colours, the wireframe overlay and Wireframe shading, subscribing again after a file loads, `is_dirty`, the toggle, disabling the add-on, Configure on every 3D Viewport of the factory startup, the matcap install, a failed install, the panel and preference tabs drawing, and the usage stats.
+- **The Blender tests** (`tests/test_blender_*.py`) zip the working tree as `package.py` would, install it into a throwaway profile on each of `BLENDER_MIN` and `BLENDER_LATEST`, and run each test's script in a background Blender, through `ext_tooling`'s harness (see the conventions). They cover the theme writer against Blender's own theme, each mode's colours, the wireframe overlay and Wireframe shading, subscribing again after a file loads, `is_dirty`, the toggle, disabling the add-on, Configure on every 3D Viewport of the factory startup, the matcap install, a failed install, each display setting reading and writing Blender's values, the display settings staying out of the preference file, the panel and preference tabs drawing, and the usage stats.
 - **Background Blender runs no msgbus callbacks and no timers**, so the tests call `update()` where those would.
 - **The profile is shared** by every test on one Blender. Its config folder is emptied before each run, but its datafiles and usage stats file are not. So the matcap test removes the installed matcap first, and one test counts both operators.
 - **Snapshots.** `tests/snapshots/registration.json` holds everything the add-on registers. If a change is intended, rewrite it with `EXT_UPDATE_SNAPSHOTS=1` and check the diff.
-- **Checked by hand** in a running Blender: switching workspaces and toggling the wireframe overlay from the interface, and how the colours look on meshes, curves and lattices in each state.
+- **Checked by hand** in a running Blender: switching workspaces and toggling the wireframe overlay from the interface, how the colours look on meshes, curves and lattices in each state, and the display settings' box in the sidebar, with each setting redrawing the viewports and node editors as it changes.
 
 
 ## How the Modules Fit Together
@@ -77,6 +78,14 @@ The feature groups are `automation`, `configure` and `ui`. They keep the default
 - **The matcap is set in Solid shading.** `studio_light` only lists matcaps in Solid shading, and only while `light` is `MATCAP`, so `light` comes first in the table, and each viewport is switched to Solid while its shading is set, then back. Outside Solid shading, `studio_light` reads as the viewport's HDRI.
 - **Afterwards** Configure reports in the status bar that saving the startup file keeps the settings for new files. Blender does not undo changes to screens, so Configure is not undoable.
 
+### The Display Settings
+
+- **They are preferences with a getter and a setter**, `show_front_faces`, `cavity_strength` and `noodle_curving`, which read and write Blender's own values, so each shows what is currently set. They are `SKIP_SAVE`, so the preference store never saves or restores them. Each getter and setter imports `lib` inside the function, as `_update_automate_theme` does.
+- **Front faces** set only the alpha of the theme's `view_3d.face_front`, so the colour and `face_back` are kept. Turning them off remembers the alpha. Turning them on puts back that alpha, or `FACE_FRONT`'s if they were not turned off since the add-on loaded. Blender's default theme gives front faces an alpha of 0.
+- **The cavity** levels in `config/display.py` set the World and Screen ridge and valley factors of every 3D Viewport in the file, as Configure does. The getter reads the viewport the panel is in, or the file's first viewport outside one. If its four factors are not all one level's factor, the getter returns `NO_ITEM`, a value no item has, and Blender shows no level as selected. Measured on 4.5.0 and 5.2.3.
+- **Noodle curving** is the theme's `node_editor.noodle_curving`, which Blender limits to 0–10.
+- **Saving.** Theme changes mark the preferences as changed, so Blender saves them with the theme, unlike automation's colours. The cavity factors are saved in the `.blend` file, like Configure's settings.
+
 ### The Panel
 
-`VIEW3D_PT_inky_automator` draws Configure, and the toggle operator pressed while automation is on. The toggle is an operator rather than the preference itself, so that the usage stats count it. The panel's `poll` reads `show_sidebar_panel`, so turning that preference off hides the panel, and the Inky tab with it.
+`VIEW3D_PT_inky_automator` draws Configure, the toggle operator pressed while automation is on, and a box of the display settings. The toggle is an operator rather than the preference itself, so that the usage stats count it. The panel's `poll` reads `show_sidebar_panel`, so turning that preference off hides the panel, and the Inky tab with it.

@@ -38,9 +38,34 @@
       "name": "Theme Automation",
       "type": "BOOLEAN"
     },
+    "cavity_strength": {
+      "default": "LOW",
+      "items": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ],
+      "name": "Cavity",
+      "type": "ENUM"
+    },
+    "noodle_curving": {
+      "default": 0,
+      "name": "Noodle Curving",
+      "range": [
+        0,
+        10
+      ],
+      "subtype": "NONE",
+      "type": "INT"
+    },
     "send_usage_stats": {
       "default": true,
       "name": "Send anonymous usage stats",
+      "type": "BOOLEAN"
+    },
+    "show_front_faces": {
+      "default": false,
+      "name": "Front Faces",
       "type": "BOOLEAN"
     },
     "show_sidebar_panel": {

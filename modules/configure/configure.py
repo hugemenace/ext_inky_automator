@@ -27,6 +27,7 @@ from ... import HOST
 from ..config import viewport
 from ..lib.matcaps import install_matcap
 from ...common.errors import report_error
+from ..lib.viewports import view_3d_spaces
 from ...common.operators import OperatorResult
 
 
@@ -48,16 +49,6 @@ def _set_solid_shading(space: SpaceView3D, settings: Mapping[str, Any]) -> None:
     space.shading.type = "SOLID"
     _set(space.shading, settings)
     space.shading.type = shading_type
-
-
-def view_3d_spaces() -> list[SpaceView3D]:
-    return [
-        space
-        for screen in bpy.data.screens
-        for area in screen.areas
-        for space in area.spaces
-        if isinstance(space, SpaceView3D)
-    ]
 
 
 # Blender does not undo changes to screens, so the operator is not undoable.

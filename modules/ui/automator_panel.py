@@ -45,7 +45,8 @@ class VIEW3D_PT_inky_automator(Panel):
         row.scale_y = ACTION_BUTTON_SCALE
         row.operator("view3d.inky_automator_configure", icon="SHADING_SOLID")
 
-        automated = get_preferences(InkyAutomatorPreferences).automate_theme
+        preferences = get_preferences(InkyAutomatorPreferences)
+        automated = preferences.automate_theme
 
         layout.separator(factor=0.5)
         layout.operator(
@@ -53,6 +54,13 @@ class VIEW3D_PT_inky_automator(Panel):
             icon="CHECKBOX_HLT" if automated else "CHECKBOX_DEHLT",
             depress=automated,
         )
+
+        col = layout.box().column()
+        col.use_property_split = True
+        col.use_property_decorate = False
+        col.prop(preferences, "show_front_faces")
+        col.row().prop(preferences, "cavity_strength", expand=True)
+        col.prop(preferences, "noodle_curving")
 
 
 CLASSES: tuple[type[Panel], ...] = (
