@@ -29,7 +29,7 @@ ext_inky_automator/
 │   │                         display settings' theme and cavity accessors, and the flip operator's poll checks
 │   ├── automation/           theme automation's handlers and subscriptions, and its toggle and flip operators
 │   ├── configure/            the Configure operator
-│   ├── ui/                   the sidebar panel
+│   ├── ui/                   the sidebar panel and its hide operator
 │   └── postload/             the keymap
 ├── tests/                    pytest, including the Blender tests
 ├── common/                   ← ext_common (submodule)
@@ -51,9 +51,9 @@ The feature groups are `automation`, `configure` and `ui`. They keep the default
 ## Testing
 
 - **pytest without Blender** covers every row of the theme rules, and the theme writer with a fake theme and preferences.
-- **The Blender tests** (`tests/test_blender_*.py`) zip the working tree as `package.py` would, install it into a throwaway profile on each of `BLENDER_MIN` and `BLENDER_LATEST`, and run each test's script in a background Blender, through `ext_tooling`'s harness (see the conventions). They cover the theme writer against Blender's own theme, each mode's colours, the wireframe overlay and Wireframe shading, the flip and what ends it, the flip's poll and keymap item, subscribing again after a file loads, `is_dirty`, the toggle, disabling the add-on, Configure on every 3D Viewport of the factory startup, the matcap install, a failed install, each display setting reading and writing Blender's values, the display settings staying out of the preference file, the panel and preference tabs drawing, and the usage stats.
+- **The Blender tests** (`tests/test_blender_*.py`) zip the working tree as `package.py` would, install it into a throwaway profile on each of `BLENDER_MIN` and `BLENDER_LATEST`, and run each test's script in a background Blender, through `ext_tooling`'s harness (see the conventions). They cover the theme writer against Blender's own theme, each mode's colours, the wireframe overlay and Wireframe shading, the flip and what ends it, the flip's poll and keymap item, subscribing again after a file loads, `is_dirty`, the toggle, the hide button, disabling the add-on, Configure on every 3D Viewport of the factory startup, the matcap install, a failed install, each display setting reading and writing Blender's values, the display settings staying out of the preference file, the panel and preference tabs drawing, and the usage stats.
 - **Background Blender runs no msgbus callbacks and no timers**, so the tests call `update()` where those would.
-- **The profile is shared** by every test on one Blender. Its config folder is emptied before each run, but its datafiles and usage stats file are not. So the matcap test removes the installed matcap first, and one test counts both operators.
+- **The profile is shared** by every test on one Blender. Its config folder is emptied before each run, but its datafiles and usage stats file are not. So the matcap test removes the installed matcap first, and one test counts every panel button.
 - **Snapshots.** `tests/snapshots/registration.json` holds everything the add-on registers. If a change is intended, rewrite it with `EXT_UPDATE_SNAPSHOTS=1` and check the diff.
 - **Checked by hand** in a running Blender: switching workspaces and toggling the wireframe overlay from the interface, Ctrl W flipping the colours in Object Mode and Edit Mode and still running Sculpt Mode's face set binding, how the colours look on meshes, curves and lattices in each state, and the display settings' box in the sidebar, with each setting redrawing the viewports and node editors as it changes.
 
@@ -92,4 +92,4 @@ The feature groups are `automation`, `configure` and `ui`. They keep the default
 
 ### The Panel
 
-`VIEW3D_PT_inky_automator` draws Configure, the toggle operator pressed while automation is on, and a box of the display settings. The toggle is an operator rather than the preference itself, so that the usage stats count it. The panel's `poll` reads `show_sidebar_panel`, so turning that preference off hides the panel, and the Inky tab with it.
+`VIEW3D_PT_inky_automator` draws Configure, the toggle operator pressed while automation is on, a box of the display settings, and a Hide This Tab button. The toggle and the hide button are operators rather than the preferences themselves, so that the usage stats count them. The panel's `poll` reads `show_sidebar_panel`, so turning that preference off hides the panel, and the Inky tab with it. Hide This Tab turns it off, and its tooltip says where to turn it back on.

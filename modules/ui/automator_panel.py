@@ -62,6 +62,9 @@ class VIEW3D_PT_inky_automator(Panel):
         col.row().prop(preferences, "cavity_strength", expand=True)
         col.prop(preferences, "noodle_curving")
 
+        layout.separator(factor=0.5)
+        layout.operator("wm.inky_automator_hide_sidebar_panel", icon="HIDE_ON")
+
 
 CLASSES: tuple[type[Panel], ...] = (
     VIEW3D_PT_inky_automator,

@@ -33,17 +33,19 @@ usage_stats.start(scenes.addon().HOST)
 scenes.call("view3d.inky_automator_configure")
 scenes.call("wm.inky_automator_toggle_automation")
 scenes.call("wm.inky_automator_toggle_automation")
+scenes.call("wm.inky_automator_hide_sidebar_panel")
 
 scenes.record("counts", usage_stats._state.counts())
 usage_stats.stop()
 """
 
 
-def test_configure_and_the_toggle_are_counted(blender: Session, tmp_path: Path) -> None:
+def test_the_panel_buttons_are_counted(blender: Session, tmp_path: Path) -> None:
     outcome = run(blender, SCRIPT, tmp_path)
 
     assert outcome.errors == []
     assert outcome.results["counts"] == {
         "view3d.inky_automator_configure": 1,
+        "wm.inky_automator_hide_sidebar_panel": 1,
         "wm.inky_automator_toggle_automation": 2,
     }

@@ -23,6 +23,12 @@
       "bl_space_type": "VIEW_3D",
       "properties": {}
     },
+    "WM_OT_inky_automator_hide_sidebar_panel": {
+      "bl_description": "Hide the Inky tab once you are set up. To show it again, turn on Show in the Sidebar in Inky Automator's preferences (Edit > Preferences > Add-ons)",
+      "bl_idname": "wm.inky_automator_hide_sidebar_panel",
+      "bl_label": "Hide This Tab",
+      "properties": {}
+    },
     "WM_OT_inky_automator_toggle_automation": {
       "bl_description": "Dynamically change Blender's theme colors based on your working context. When off, Inky's static defaults are used",
       "bl_idname": "wm.inky_automator_toggle_automation",

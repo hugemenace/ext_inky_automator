@@ -27,7 +27,6 @@ from ..config import automation as automation_config
 from ..preferences.preferences import InkyAutomatorPreferences
 
 
-# The panel's button runs this operator rather than drawing the preference, so that the usage stats count it.
 class WM_OT_inky_automator_toggle_automation(Operator):
     bl_idname = "wm.inky_automator_toggle_automation"
     bl_label = automation_config.AUTOMATION_LABEL

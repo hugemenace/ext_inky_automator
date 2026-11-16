@@ -30,3 +30,10 @@ SIDEBAR_PANEL_DESCRIPTION = (
 )
 
 SIDEBAR_PANEL_DEFAULT = True
+
+HIDE_SIDEBAR_PANEL_LABEL = "Hide This Tab"
+
+HIDE_SIDEBAR_PANEL_DESCRIPTION = (
+    "Hide the Inky tab once you are set up. To show it again, turn on Show in the "
+    "Sidebar in Inky Automator's preferences (Edit > Preferences > Add-ons)"
+)

@@ -58,8 +58,9 @@ Open the 3D Viewport's sidebar (**N**) and choose the **Inky** tab.
 - **Theme Automation** turns the adaptive colours on or off. It is on when you first install Inky Automator.
 - **Ctrl W** in the 3D Viewport flips the wire and vertex colours: dark wires turn light, and light ones dark. They stay flipped until you switch modes, change the shading, or toggle the wireframe overlay. Press Ctrl W again to flip them back. It does nothing in Sculpt Mode, where Ctrl W edits face sets, or while Theme Automation is off. You can rebind it on the add-on's **Keymap** tab in the preferences.
 - Below them, **Front Faces**, **Cavity** and **Noodle Curving** change the theme and viewports straight away, and always show what is currently set. Front Faces only hides the front faces' colour: back faces still show in red. Cavity sets every 3D Viewport in the file.
+- **Hide This Tab**, at the bottom, hides the Inky tab once you're set up and have saved your startup file.
 
-Theme Automation is also on the **General** tab of the add-on's preferences, where **Show in the Sidebar** hides the Inky tab once you no longer need it. Configure is then still in the 3D Viewport's search menu (**F3**).
+Theme Automation is also on the **General** tab of the add-on's preferences, where **Show in the Sidebar** brings the Inky tab back. While the tab is hidden, Configure is still in the 3D Viewport's search menu (**F3**).
 
 The full documentation is at [extensions.hugemenace.co/inky/docs](https://extensions.hugemenace.co/inky/docs).
 
