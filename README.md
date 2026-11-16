@@ -10,6 +10,7 @@ Inky Automator is a companion add-on for the [Inky](https://extensions.hugemenac
 - Installs the matcap Inky is designed around for you, including in Blender 4.5, which does not ship with it
 - Wire and vertex colours that change with the mode, so curves and lattices stay visible in Edit Mode while meshes keep their dark wires
 - Wire colours that follow the wireframe overlay and Wireframe shading in Object Mode
+- A shortcut, Ctrl W, that flips the wire colours between dark and light when the automatic choice doesn't suit what you're looking at
 - Theme automation that can be turned off, putting Inky's own colours back
 - Quick display settings in the sidebar: show or hide the blue front faces of the Face Orientation overlay, set the cavity to Low, Medium or High, and change how much node links curve
 - A sidebar tab that can be hidden once you're set up
@@ -55,6 +56,7 @@ Open the 3D Viewport's sidebar (**N**) and choose the **Inky** tab.
 
 - **Configure** sets every 3D Viewport in the open file. To start new files with the same settings, save the startup file afterwards with **File › Defaults › Save Startup File**.
 - **Theme Automation** turns the adaptive colours on or off. It is on when you first install Inky Automator.
+- **Ctrl W** in the 3D Viewport flips the wire and vertex colours: dark wires turn light, and light ones dark. They stay flipped until you switch modes, change the shading, or toggle the wireframe overlay. Press Ctrl W again to flip them back. It does nothing in Sculpt Mode, where Ctrl W edits face sets, or while Theme Automation is off. You can rebind it on the add-on's **Keymap** tab in the preferences.
 - Below them, **Front Faces**, **Cavity** and **Noodle Curving** change the theme and viewports straight away, and always show what is currently set. Front Faces only hides the front faces' colour: back faces still show in red. Cavity sets every 3D Viewport in the file.
 
 Both are also on the **General** tab of the add-on's preferences, where **Show in the Sidebar** hides the Inky tab once you no longer need it.

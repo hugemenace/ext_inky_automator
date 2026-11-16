@@ -93,3 +93,16 @@ def test_preferences_that_were_already_changed_stay_changed() -> None:
     themes.set_theme_colours(preferences, section, {"wire": GREY}, mark_changed=False)
 
     assert preferences.is_dirty
+
+
+def test_flipping_makes_dark_colours_light_and_every_other_colour_dark() -> None:
+    dark, light, white = (0.0,) * 3, GREY, (228 / 255,) * 3
+    colours = {"wire": light, "wire_edit": dark, "vertex": white}
+
+    assert themes.flip_colours(colours, dark, light) == {"wire": dark, "wire_edit": light, "vertex": dark}
+
+
+def test_flipping_compares_colours_as_bytes() -> None:
+    dark, light = (0.0,) * 3, GREY
+
+    assert themes.flip_colours({"wire": (0.001,) * 3}, dark, light) == {"wire": light}

@@ -32,7 +32,12 @@ scenes.preferences().show_sidebar_panel = False
 scenes.record("hidden", scenes.draw_everything())
 """
 
-DRAWN = {"VIEW3D_PT_inky_automator": "drawn", "preferences GENERAL": "drawn", "preferences ABOUT": "drawn"}
+DRAWN = {
+    "VIEW3D_PT_inky_automator": "drawn",
+    "preferences GENERAL": "drawn",
+    "preferences KEYMAP": "drawn",
+    "preferences ABOUT": "drawn",
+}
 
 
 def test_the_panel_and_every_preference_tab_draw(blender: Session, tmp_path: Path) -> None:

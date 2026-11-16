@@ -3,7 +3,7 @@
 A companion add-on for the Inky theme, in pure Python with no native module. It does two things:
 
 - **Configure**, an operator that sets the viewport settings a theme file cannot hold: the matcap, cavity and overlays of every 3D Viewport in the open file.
-- **Theme automation**, which changes a few of the 3D Viewport's theme colours as the mode, the wireframe overlay and the shading change, and puts Inky's own colours back when it is turned off.
+- **Theme automation**, which changes a few of the 3D Viewport's theme colours as the mode, the wireframe overlay and the shading change, and puts Inky's own colours back when it is turned off. Ctrl W in the 3D Viewport flips the colours between dark and light until the next change.
 
 Both are in the 3D Viewport sidebar's Inky tab and in the preferences' General tab. The sidebar tab also has three display settings, which change the theme and the viewports as soon as they are set: front faces in the Face Orientation overlay, the cavity's strength, and the curve of node editor links. The add-on never installs or applies the theme, and does not check that Inky is the current theme.
 
@@ -22,19 +22,21 @@ ext_inky_automator/
 ├── assets/matcaps/           inky-default.exr, and the licence of the Blender matcap it copies
 ├── modules/
 │   ├── config/               Inky's colours, the viewport settings Configure sets, the cavity levels, the panel's
-│   │                         tab and the preferences' labels, descriptions and defaults
-│   ├── preferences/          InkyAutomatorPreferences, with its General and About tabs, and the usage stats setting
-│   ├── lib/                  the theme rules, the theme writer, the matcap installer, the 3D Viewport spaces and
-│   │                         the display settings' theme and cavity accessors
-│   ├── automation/           theme automation's handlers and subscriptions, and its toggle operator
+│   │                         tab, the keymap and the preferences' labels, descriptions and defaults
+│   ├── preferences/          InkyAutomatorPreferences, with its General, Keymap and About tabs, and the usage
+│   │                         stats setting
+│   ├── lib/                  the theme rules, the theme writer, the matcap installer, the 3D Viewport spaces, the
+│   │                         display settings' theme and cavity accessors, and the flip operator's poll checks
+│   ├── automation/           theme automation's handlers and subscriptions, and its toggle and flip operators
 │   ├── configure/            the Configure operator
-│   └── ui/                   the sidebar panel
+│   ├── ui/                   the sidebar panel
+│   └── postload/             the keymap
 ├── tests/                    pytest, including the Blender tests
 ├── common/                   ← ext_common (submodule)
 └── tooling/                  ← ext_tooling (submodule, never shipped)
 ```
 
-The feature groups are `automation`, `configure` and `ui`. They keep the default `ORDER` of 0.
+The feature groups are `automation`, `configure` and `ui`. They keep the default `ORDER` of 0. `postload` registers the keymap at `ORDER` 100.
 
 
 ## Rules for This Repository
@@ -49,11 +51,11 @@ The feature groups are `automation`, `configure` and `ui`. They keep the default
 ## Testing
 
 - **pytest without Blender** covers every row of the theme rules, and the theme writer with a fake theme and preferences.
-- **The Blender tests** (`tests/test_blender_*.py`) zip the working tree as `package.py` would, install it into a throwaway profile on each of `BLENDER_MIN` and `BLENDER_LATEST`, and run each test's script in a background Blender, through `ext_tooling`'s harness (see the conventions). They cover the theme writer against Blender's own theme, each mode's colours, the wireframe overlay and Wireframe shading, subscribing again after a file loads, `is_dirty`, the toggle, disabling the add-on, Configure on every 3D Viewport of the factory startup, the matcap install, a failed install, each display setting reading and writing Blender's values, the display settings staying out of the preference file, the panel and preference tabs drawing, and the usage stats.
+- **The Blender tests** (`tests/test_blender_*.py`) zip the working tree as `package.py` would, install it into a throwaway profile on each of `BLENDER_MIN` and `BLENDER_LATEST`, and run each test's script in a background Blender, through `ext_tooling`'s harness (see the conventions). They cover the theme writer against Blender's own theme, each mode's colours, the wireframe overlay and Wireframe shading, the flip and what ends it, the flip's poll and keymap item, subscribing again after a file loads, `is_dirty`, the toggle, disabling the add-on, Configure on every 3D Viewport of the factory startup, the matcap install, a failed install, each display setting reading and writing Blender's values, the display settings staying out of the preference file, the panel and preference tabs drawing, and the usage stats.
 - **Background Blender runs no msgbus callbacks and no timers**, so the tests call `update()` where those would.
 - **The profile is shared** by every test on one Blender. Its config folder is emptied before each run, but its datafiles and usage stats file are not. So the matcap test removes the installed matcap first, and one test counts both operators.
 - **Snapshots.** `tests/snapshots/registration.json` holds everything the add-on registers. If a change is intended, rewrite it with `EXT_UPDATE_SNAPSHOTS=1` and check the diff.
-- **Checked by hand** in a running Blender: switching workspaces and toggling the wireframe overlay from the interface, how the colours look on meshes, curves and lattices in each state, and the display settings' box in the sidebar, with each setting redrawing the viewports and node editors as it changes.
+- **Checked by hand** in a running Blender: switching workspaces and toggling the wireframe overlay from the interface, Ctrl W flipping the colours in Object Mode and Edit Mode and still running Sculpt Mode's face set binding, how the colours look on meshes, curves and lattices in each state, and the display settings' box in the sidebar, with each setting redrawing the viewports and node editors as it changes.
 
 
 ## How the Modules Fit Together
@@ -66,7 +68,9 @@ The feature groups are `automation`, `configure` and `ui`. They keep the default
   - msgbus subscriptions to the wireframe overlay, the shading type and the window's workspace, which change no depsgraph data. A switch between two workspaces in the same mode only changes `Window.workspace`;
   - the `load_post` handler, which subscribes again, because Blender clears every subscription when a file loads;
   - a one-shot timer when automation starts, because the context has no mode while an add-on registers.
-- **`update()`** reads `context.mode` and each 3D Viewport of the window's screen, resolves them with `lib/theme_rules.py`, and writes the colours with `lib/themes.py`. It keeps no last state: the depsgraph handler runs often, but the writer sets nothing unless a colour's bytes differ, because Blender stores each channel of a theme colour as a byte.
+- **`update()`** reads `context.mode` and each 3D Viewport of the window's screen, resolves them with `lib/theme_rules.py`, and writes the colours with `lib/themes.py`. It keeps no last colours: the depsgraph handler runs often, but the writer sets nothing unless a colour's bytes differ, because Blender stores each channel of a theme colour as a byte.
+- **The flip.** `VIEW3D_OT_inky_automator_flip_wire_colours`, bound to Ctrl W in the 3D View keymap, calls `flip()`. `lib/themes.py`'s `flip_colours` turns each colour that is `SHADOW` into `TEXT_DIM`, and every other colour into `SHADOW`, so Inky's own colours flip too. `flip()` keeps the `ViewportState` it flipped in, and `update()` flips the colours while the state is unchanged. A change to the mode, or to a viewport's shading or wireframe overlay, ends the flip, and so do a file loading, stopping automation and a second Ctrl W. A selection or a transform runs the depsgraph handler but keeps the state, so the flip is kept.
+- **The flip's poll** is `lib/polling.py`'s `FLIP_WIRE_COLOURS`. It fails in Sculpt Mode, where Ctrl W runs `sculpt.face_set_edit`, and Blender then passes the key on to that binding. It also fails while automation is off, since there are no automation colours to flip.
 - **The rules.** `wire_edit` and `vertex` are `SHADOW` in mesh Edit Mode, `TEXT_DIM` in the curve, surface, curves and lattice Edit Modes, and Inky's own colour in every other mode. `wire` is `SHADOW` if any viewport draws the wireframe overlay over surfaces, in Solid, Material Preview or Rendered shading, and `TEXT_DIM` otherwise.
 - **Saving.** Setting a theme colour marks the preferences as changed, and Blender then saves them if auto-save is on. `update()` writes with `mark_changed=False`, which sets `is_dirty` back, so automation's colours alone never cause a save. If something else changes the preferences, Blender saves automation's colours with them, including when Blender quits, since it saves the preferences before it disables add-ons. So stopping automation writes Inky's colours with `mark_changed=True`, and Blender saves those instead.
 - **Stopping** removes the handlers, the subscriptions and the timer, then writes Inky's colours. It does nothing if automation is not running, so disabling the add-on with automation off keeps any colours the user set.

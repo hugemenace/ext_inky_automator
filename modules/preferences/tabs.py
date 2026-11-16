@@ -20,9 +20,11 @@
 from ... import HOST
 from ...common import ui
 from .general_tab import draw_general
+from ..config.keymap import MODES, BINDINGS
 
 
 TABS = (
     ui.Tab("GENERAL", "General", "PREFERENCES", "Theme automation", draw_general),
+    ui.keymap_tab(HOST, MODES, BINDINGS),
     ui.about_tab(HOST),
 )

@@ -39,6 +39,18 @@ def colour_bytes(colour: Sequence[float]) -> tuple[int, ...]:
     return tuple(round(channel * CHANNEL_MAX) for channel in colour)
 
 
+# Each colour that is `dark` becomes `light`, and every other colour becomes `dark`.
+def flip_colours(
+    colours: Mapping[str, Sequence[float]],
+    dark: Sequence[float],
+    light: Sequence[float],
+) -> dict[str, Sequence[float]]:
+    return {
+        name: light if colour_bytes(colour) == colour_bytes(dark) else dark
+        for name, colour in colours.items()
+    }
+
+
 # Setting a theme colour marks the preferences as changed, and Blender then saves them if auto-save is on.
 # If `mark_changed` is false, `is_dirty` is set back afterwards, so these colours alone do not cause a save.
 def set_theme_colours(

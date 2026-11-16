@@ -25,3 +25,12 @@ AUTOMATION_DESCRIPTION = (
 )
 
 AUTOMATION_DEFAULT = True
+
+FLIP_LABEL = "Flip Wire Colors"
+
+FLIP_DESCRIPTION = (
+    "Swap the current dark and light wire and vertex colors, until the "
+    "mode, the shading or the wireframe overlay next changes"
+)
+
+FLIP_POLL_MESSAGE = "Turn on Theme Automation to flip the wire colors"
