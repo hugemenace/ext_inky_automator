@@ -25,8 +25,8 @@ ACTION_BUTTON_SCALE = 1.4
 SIDEBAR_PANEL_LABEL = "Show in the Sidebar"
 
 SIDEBAR_PANEL_DESCRIPTION = (
-    "Show the Inky tab in the 3D Viewport's sidebar. Configure "
-    "and Theme Automation are also in these preferences"
+    "Show the Inky tab, with Configure and the display settings, in the "
+    "3D Viewport's sidebar. Theme Automation is also in these preferences"
 )
 
 SIDEBAR_PANEL_DEFAULT = True

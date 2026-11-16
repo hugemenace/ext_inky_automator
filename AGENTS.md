@@ -5,7 +5,7 @@ A companion add-on for the Inky theme, in pure Python with no native module. It 
 - **Configure**, an operator that sets the viewport settings a theme file cannot hold: the matcap, cavity and overlays of every 3D Viewport in the open file.
 - **Theme automation**, which changes a few of the 3D Viewport's theme colours as the mode, the wireframe overlay and the shading change, and puts Inky's own colours back when it is turned off. Ctrl W in the 3D Viewport flips the colours between dark and light until the next change.
 
-Both are in the 3D Viewport sidebar's Inky tab and in the preferences' General tab. The sidebar tab also has three display settings, which change the theme and the viewports as soon as they are set: front faces in the Face Orientation overlay, the cavity's strength, and the curve of node editor links. The add-on never installs or applies the theme, and does not check that Inky is the current theme.
+Both are in the 3D Viewport sidebar's Inky tab, and theme automation is in the preferences' General tab too. The sidebar tab also has three display settings, which change the theme and the viewports as soon as they are set: front faces in the Face Orientation overlay, the cavity's strength, and the curve of node editor links. The add-on never installs or applies the theme, and does not check that Inky is the current theme.
 
 The shared conventions in `tooling/agents/conventions.md` apply here too. Read them before changing anything:
 
