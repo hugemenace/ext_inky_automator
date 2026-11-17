@@ -19,7 +19,6 @@
 
 import bpy
 
-from typing import Optional
 from bpy.types import Theme
 
 from ..config import theme
@@ -28,7 +27,7 @@ from .themes import colour_from_hex
 
 ALPHA = 3
 
-_front_alpha: Optional[float] = None
+_front_alpha: float | None = None
 
 
 def _theme() -> Theme:

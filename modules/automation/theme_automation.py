@@ -19,7 +19,7 @@
 
 import bpy
 
-from typing import Any, Optional
+from typing import Any
 from collections.abc import Mapping, Sequence
 from bpy.types import Scene, Window, Context, Depsgraph, SpaceView3D
 
@@ -52,7 +52,7 @@ _running = False
 # The state the wire colours were flipped in, or `None` if they are not flipped. The flip is kept
 # until the mode or a viewport's shading or wireframe overlay changes. Otherwise, the depsgraph
 # handler, which also runs for a selection or a transform, would undo the flip at once.
-_flipped_state: Optional[ViewportState] = None
+_flipped_state: ViewportState | None = None
 
 
 def theme_colours(shades: Mapping[str, Shade]) -> dict[str, tuple[float, ...]]:
@@ -63,7 +63,7 @@ def theme_colours(shades: Mapping[str, Shade]) -> dict[str, tuple[float, ...]]:
 
 
 # If the context has no window, the first window is used.
-def _window(context: Context) -> Optional[Window]:
+def _window(context: Context) -> Window | None:
     if context.window is not None:
         return context.window
 

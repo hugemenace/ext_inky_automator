@@ -19,7 +19,6 @@
 
 import bpy
 
-from typing import Optional
 from bpy.types import Context, SpaceView3D
 
 
@@ -37,7 +36,7 @@ def view_3d_spaces() -> list[SpaceView3D]:
 
 
 # If the context is not in a 3D Viewport, the first 3D Viewport space of the file is used.
-def _current_space(context: Context) -> Optional[SpaceView3D]:
+def _current_space(context: Context) -> SpaceView3D | None:
     if isinstance(context.space_data, SpaceView3D):
         return context.space_data
 
@@ -45,7 +44,7 @@ def _current_space(context: Context) -> Optional[SpaceView3D]:
 
 
 # If the ridge and valley factors differ from each other, there is no single factor, so the result is `None`.
-def cavity_factor(context: Context) -> Optional[float]:
+def cavity_factor(context: Context) -> float | None:
     space = _current_space(context)
 
     if space is None:
