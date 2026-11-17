@@ -51,3 +51,8 @@ def test_the_panel_and_every_preference_tab_draw(blender: Session, tmp_path: Pat
     assert results["off"]["drawn"] == DRAWN
     assert results["preference"] is False
     assert results["hidden"]["drawn"] == {**DRAWN, "VIEW3D_PT_inky_automator": "hidden"}
+
+
+# Each operator, run from a script in each scene where its poll passes, finishes or reports a message.
+def test_no_operator_lets_an_exception_escape_when_run_from_a_script(blender: Session, tmp_path: Path) -> None:
+    assert run(blender, 'scenes.record("escaped", scenes.sweep_operators())\n', tmp_path).results["escaped"] == []
