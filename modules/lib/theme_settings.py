@@ -42,7 +42,7 @@ def front_faces_shown() -> bool:
 
 
 # Only the alpha changes, so the theme's own front face colour is kept. If front faces are shown again, they get
-# the alpha they had when they were hidden, or Inky's alpha if they were not hidden since the add-on was loaded.
+# the alpha they had when they were hidden, or Inky's alpha if they were not hidden since the extension was loaded.
 def show_front_faces(shown: bool) -> None:
     global _front_alpha
 

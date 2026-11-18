@@ -141,7 +141,7 @@ def _on_load(*arguments: Any) -> None:
     update()
 
 
-# While an add-on registers, the context has no mode, so the first update runs from a timer.
+# While an extension registers, the context has no mode, so the first update runs from a timer.
 def _first_update() -> None:
     update()
 

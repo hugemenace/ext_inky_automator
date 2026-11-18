@@ -26,8 +26,8 @@ from types import ModuleType
 ROOT = Path(__file__).resolve().parents[1]
 
 
-# The add-on's groups import `common` relatively, so pytest cannot import their modules by name. A module
-# that imports nothing from Blender or from the rest of the add-on is loaded from its file instead.
+# The extension's groups import `common` relatively, so pytest cannot import their modules by name. A module
+# that imports nothing from Blender or from the rest of the extension is loaded from its file instead.
 def load(relative: str) -> ModuleType:
     path = ROOT / relative
     spec = importlib.util.spec_from_file_location(path.stem, path)

@@ -17,7 +17,7 @@
 # ~~~
 
 
-# The tab is named after the theme rather than the add-on, so that another Inky add-on can share it.
+# The tab is named after the theme rather than the extension, so that another Inky extension can share it.
 SIDEBAR_TAB = "Inky"
 
 ACTION_BUTTON_SCALE = 1.4
