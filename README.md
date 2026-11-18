@@ -2,7 +2,7 @@
 
 Inky's viewport defaults and adaptive theme colours
 
-Inky Automator is a companion add-on for the [Inky](https://extensions.hugemenace.co/inky) theme. It sets up Blender's 3D Viewport the way Inky is designed to be used, with one click, and adjusts a few theme colours as you work, so that wireframes, curves and points stay easy to see against Inky's dark viewport. Install Inky first: Inky Automator does not install or apply the theme.
+Inky Automator is a companion extension for the [Inky](https://extensions.hugemenace.co/inky) theme. It sets up Blender's 3D Viewport the way Inky is designed to be used, with one click, and adjusts a few theme colours as you work, so that wireframes, curves and points stay easy to see against Inky's dark viewport. Install Inky first: Inky Automator does not install or apply the theme.
 
 ## Features
 
@@ -56,11 +56,11 @@ Open the 3D Viewport's sidebar (**N**) and choose the **Inky** tab.
 
 - **Configure** sets every 3D Viewport in the open file. To start new files with the same settings, save the startup file afterwards with **File › Defaults › Save Startup File**.
 - **Theme Automation** turns the adaptive colours on or off. It is on when you first install Inky Automator.
-- **Ctrl W** in the 3D Viewport flips the wire and vertex colours: dark wires turn light, and light ones dark. They stay flipped until you switch modes, change the shading, or toggle the wireframe overlay. Press Ctrl W again to flip them back. It does nothing in Sculpt Mode, where Ctrl W edits face sets, or while Theme Automation is off. You can rebind it on the add-on's **Keymap** tab in the preferences.
+- **Ctrl W** in the 3D Viewport flips the wire and vertex colours: dark wires turn light, and light ones dark. They stay flipped until you switch modes, change the shading, or toggle the wireframe overlay. Press Ctrl W again to flip them back. It does nothing in Sculpt Mode, where Ctrl W edits face sets, or while Theme Automation is off. You can rebind it on the extension's **Keymap** tab in the preferences.
 - Below them, **Front Faces**, **Cavity** and **Noodle Curving** change the theme and viewports straight away, and always show what is currently set. Front Faces only hides the front faces' colour: back faces still show in red. Cavity sets every 3D Viewport in the file.
 - **Hide This Tab**, at the bottom, hides the Inky tab once you're set up and have saved your startup file.
 
-Theme Automation is also on the **General** tab of the add-on's preferences, where **Show in the Sidebar** brings the Inky tab back. While the tab is hidden, Configure is still in the 3D Viewport's search menu (**F3**).
+Theme Automation is also on the **General** tab of the extension's preferences, where **Show in the Sidebar** brings the Inky tab back. While the tab is hidden, Configure is still in the 3D Viewport's search menu (**F3**).
 
 The full documentation is at [extensions.hugemenace.co/inky/docs](https://extensions.hugemenace.co/inky/docs).
 
@@ -77,7 +77,7 @@ python tooling/bootstrap.py --hook
 python tooling/check.py
 ```
 
-- `--recursive` checks out the submodules: `tooling/`, the shared tooling, and `common/`, the shared add-on code. In a clone made without it, run `git submodule update --init`.
+- `--recursive` checks out the submodules: `tooling/`, the shared tooling, and `common/`, the shared extension code. In a clone made without it, run `git submodule update --init`.
 - `bootstrap.py` needs Python 3.14, the version CI uses. It creates `.venv` with the development dependencies, and `--hook` installs a hook that checks commit messages.
 - `check.py` runs every check a release needs. The smoke test needs `BLENDER_MIN` and `BLENDER_LATEST` set to Blender 4.5.0 and the latest release. Leave it out with `--skip smoke`.
 
