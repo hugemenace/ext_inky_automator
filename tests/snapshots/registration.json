@@ -5,6 +5,7 @@
       "bl_idname": "view3d.inky_automator_configure",
       "bl_label": "Configure",
       "bl_options": [
+        "INTERNAL",
         "REGISTER"
       ],
       "properties": {}
@@ -27,12 +28,18 @@
       "bl_description": "Hide the Inky tab once you are set up. To show it again, turn on Show in the Sidebar in Inky Automator's preferences (Edit > Preferences > Add-ons)",
       "bl_idname": "wm.inky_automator_hide_sidebar_panel",
       "bl_label": "Hide This Tab",
+      "bl_options": [
+        "INTERNAL"
+      ],
       "properties": {}
     },
     "WM_OT_inky_automator_toggle_automation": {
       "bl_description": "Dynamically change Blender's theme colors based on your working context. When off, Inky's static defaults are used",
       "bl_idname": "wm.inky_automator_toggle_automation",
       "bl_label": "Theme Automation",
+      "bl_options": [
+        "INTERNAL"
+      ],
       "properties": {}
     }
   },

@@ -31,6 +31,7 @@ class WM_OT_inky_automator_hide_sidebar_panel(Operator):
     bl_idname = "wm.inky_automator_hide_sidebar_panel"
     bl_label = panels_config.HIDE_SIDEBAR_PANEL_LABEL
     bl_description = panels_config.HIDE_SIDEBAR_PANEL_DESCRIPTION
+    bl_options = {"INTERNAL"}
 
     def execute(self, context: Context) -> OperatorResult:
         get_preferences(InkyAutomatorPreferences).show_sidebar_panel = False

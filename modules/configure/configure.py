@@ -56,7 +56,7 @@ class VIEW3D_OT_inky_automator_configure(Operator):
     bl_idname = "view3d.inky_automator_configure"
     bl_label = "Configure"
     bl_description = "Set Inky's matcap, cavity and overlays in every 3D Viewport of this file"
-    bl_options = {"REGISTER"}
+    bl_options = {"INTERNAL", "REGISTER"}
 
     def execute(self, context: Context) -> OperatorResult:
         shading = dict(viewport.SHADING_SETTINGS)

@@ -31,6 +31,7 @@ class WM_OT_inky_automator_toggle_automation(Operator):
     bl_idname = "wm.inky_automator_toggle_automation"
     bl_label = automation_config.AUTOMATION_LABEL
     bl_description = automation_config.AUTOMATION_DESCRIPTION
+    bl_options = {"INTERNAL"}
 
     def execute(self, context: Context) -> OperatorResult:
         preferences = get_preferences(InkyAutomatorPreferences)
