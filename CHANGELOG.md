@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0 — 2026-11-20
+
+### Features
+
+- Add front faces, cavity and noodle curving settings to the sidebar
+- Add Ctrl W to flip the wire colors until the next change
+- Remove the Configure button from the preferences
+- Add a button to the bottom of the Inky tab to hide the sidebar once configuration is complete
+
+### Bug Fixes
+
+- Hide the Automator panel's operators from Blender's search
+
 ## 1.0.0 — 2026-11-06
 
 ### Features
