@@ -73,12 +73,13 @@ Report bugs and request features on the [issue tracker](https://github.com/hugem
 ```
 git clone --recursive https://github.com/hugemenace/ext_inky_automator.git
 cd ext_inky_automator
+python tooling/bootstrap.py
 python tooling/bootstrap.py --hook
 python tooling/check.py
 ```
 
 - `--recursive` checks out the submodules: `tooling/`, the shared tooling, and `common/`, the shared extension code. In a clone made without it, run `git submodule update --init`.
-- `bootstrap.py` needs Python 3.14, the version CI uses. It creates `.venv` with the development dependencies, and `--hook` installs a hook that checks commit messages.
+- `bootstrap.py` needs Python 3.14, the version CI uses. It creates `.venv` with the development dependencies. Then `--hook` installs git hooks that check the formatting of the staged files and the commit message before each commit.
 - `check.py` runs every check a release needs. The smoke test needs `BLENDER_MIN` and `BLENDER_LATEST` set to Blender 4.5.0 and the latest release. Leave it out with `--skip smoke`.
 
 To try your changes in Blender, link the repository into Blender's `extensions/user_default/` folder as `inky_automator`, then enable it in **Preferences › Add-ons**.
