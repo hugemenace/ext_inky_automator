@@ -60,7 +60,7 @@ Open the 3D Viewport's sidebar (**N**) and choose the **Inky** tab.
 - Below them, **Front Faces**, **Cavity** and **Noodle Curving** change the theme and viewports straight away, and always show what is currently set. Front Faces only hides the front faces' colour: back faces still show in red. Cavity sets every 3D Viewport in the file.
 - **Hide This Tab**, at the bottom, hides the Inky tab once you're set up and have saved your startup file.
 
-Theme Automation is also on the **General** tab of the extension's preferences, where **Show in the Sidebar** brings the Inky tab back. While the tab is hidden, Configure is still in the 3D Viewport's search menu (**F3**).
+Theme Automation is also on the **General** tab of the extension's preferences, where **Show in the Sidebar** brings the Inky tab back. To run Configure again after hiding the tab, bring the tab back there.
 
 The full documentation is at [extensions.hugemenace.co/inky/docs](https://extensions.hugemenace.co/inky/docs).
 
