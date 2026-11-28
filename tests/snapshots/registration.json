@@ -10,9 +10,9 @@
       ],
       "properties": {}
     },
-    "VIEW3D_OT_inky_automator_flip_wire_colours": {
+    "VIEW3D_OT_inky_automator_flip_wire_colors": {
       "bl_description": "Swap the current dark and light wire and vertex colors, until the mode, the shading or the wireframe overlay next changes",
-      "bl_idname": "view3d.inky_automator_flip_wire_colours",
+      "bl_idname": "view3d.inky_automator_flip_wire_colors",
       "bl_label": "Flip Wire Colors",
       "properties": {}
     },

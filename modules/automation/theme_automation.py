@@ -27,10 +27,10 @@ from ..config import theme
 from ...common.preferences import get_preferences
 from ..preferences.preferences import InkyAutomatorPreferences
 from ..lib.theme_rules import Shade, Viewport, ViewportState, resolve
-from ..lib.themes import flip_colours, colour_from_hex, set_theme_colours
+from ..lib.themes import flip_colors, color_from_hex, set_theme_colors
 
 
-SHADE_COLOURS: dict[Shade, str] = {
+SHADE_COLORS: dict[Shade, str] = {
     "SHADOW": theme.SHADOW,
     "TEXT_DIM": theme.TEXT_DIM,
 }
@@ -43,21 +43,21 @@ SUBSCRIPTIONS = (
     (bpy.types.Window, "workspace"),
 )
 
-DARK = colour_from_hex(theme.SHADOW)
-LIGHT = colour_from_hex(theme.TEXT_DIM)
+DARK = color_from_hex(theme.SHADOW)
+LIGHT = color_from_hex(theme.TEXT_DIM)
 
 _OWNER = object()
 _running = False
 
-# The state the wire colours were flipped in, or `None` if they are not flipped. The flip is kept
+# The state the wire colors were flipped in, or `None` if they are not flipped. The flip is kept
 # until the mode or a viewport's shading or wireframe overlay changes. Otherwise, the depsgraph
 # handler, which also runs for a selection or a transform, would undo the flip at once.
 _flipped_state: ViewportState | None = None
 
 
-def theme_colours(shades: Mapping[str, Shade]) -> dict[str, tuple[float, ...]]:
+def theme_colors(shades: Mapping[str, Shade]) -> dict[str, tuple[float, ...]]:
     return {
-        setting: colour_from_hex(theme.INKY_VALUES[setting] if shade == "INKY" else SHADE_COLOURS[shade])
+        setting: color_from_hex(theme.INKY_VALUES[setting] if shade == "INKY" else SHADE_COLORS[shade])
         for setting, shade in shades.items()
     }
 
@@ -88,11 +88,11 @@ def current_state(context: Context) -> ViewportState:
     return ViewportState(context.mode, viewports)
 
 
-def _write(colours: Mapping[str, Sequence[float]], mark_changed: bool) -> None:
+def _write(colors: Mapping[str, Sequence[float]], mark_changed: bool) -> None:
     preferences = bpy.context.preferences
     assert preferences is not None
 
-    set_theme_colours(preferences, preferences.themes[0].view_3d, colours, mark_changed=mark_changed)
+    set_theme_colors(preferences, preferences.themes[0].view_3d, colors, mark_changed=mark_changed)
 
 
 def _apply(state: ViewportState) -> None:
@@ -101,19 +101,19 @@ def _apply(state: ViewportState) -> None:
     if state != _flipped_state:
         _flipped_state = None
 
-    colours = theme_colours(resolve(state))
+    colors = theme_colors(resolve(state))
 
     if _flipped_state is not None:
-        colours = flip_colours(colours, DARK, LIGHT)
+        colors = flip_colors(colors, DARK, LIGHT)
 
-    _write(colours, mark_changed=False)
+    _write(colors, mark_changed=False)
 
 
 def update() -> None:
     _apply(current_state(bpy.context))
 
 
-# Flipping again in the same state puts back the colours the rules give.
+# Flipping again in the same state puts back the colors the rules give.
 def flip(context: Context) -> None:
     global _flipped_state
 
@@ -161,8 +161,8 @@ def _start() -> None:
     bpy.app.timers.register(_first_update, first_interval=0.0)
 
 
-# Inky's theme colours are restored and the preferences are marked as changed. Otherwise, Blender may save the
-# temporary automation colours currently in the preferences when an unrelated preference change triggers a save.
+# Inky's theme colors are restored and the preferences are marked as changed. Otherwise, Blender may save the
+# temporary automation colors currently in the preferences when an unrelated preference change triggers a save.
 def _stop() -> None:
     global _flipped_state
 
@@ -174,7 +174,7 @@ def _stop() -> None:
     if bpy.app.timers.is_registered(_first_update):
         bpy.app.timers.unregister(_first_update)
 
-    _write({setting: colour_from_hex(value) for setting, value in theme.INKY_VALUES.items()}, mark_changed=True)
+    _write({setting: color_from_hex(value) for setting, value in theme.INKY_VALUES.items()}, mark_changed=True)
 
 
 def set_enabled(enabled: bool) -> None:

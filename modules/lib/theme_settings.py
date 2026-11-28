@@ -22,7 +22,7 @@ import bpy
 from bpy.types import Theme
 
 from ..config import theme
-from .themes import colour_from_hex
+from .themes import color_from_hex
 
 
 ALPHA = 3
@@ -41,8 +41,8 @@ def front_faces_shown() -> bool:
     return _theme().view_3d.face_front[ALPHA] > 0
 
 
-# Only the alpha changes, so the theme's own front face colour is kept. If front faces are shown again, they get
-# the alpha they had when they were hidden, or Inky's alpha if they were not hidden since the extension was loaded.
+# Only the alpha changes, so the theme's own front face color is kept. If front faces are shown again, they get the
+# alpha they had when they were hidden, or Inky's alpha if they were not hidden since the extension was loaded.
 def show_front_faces(shown: bool) -> None:
     global _front_alpha
 
@@ -52,7 +52,7 @@ def show_front_faces(shown: bool) -> None:
     face_front = _theme().view_3d.face_front
 
     if shown:
-        face_front[ALPHA] = _front_alpha if _front_alpha is not None else colour_from_hex(theme.FACE_FRONT)[ALPHA]
+        face_front[ALPHA] = _front_alpha if _front_alpha is not None else color_from_hex(theme.FACE_FRONT)[ALPHA]
     else:
         _front_alpha = face_front[ALPHA]
         face_front[ALPHA] = 0.0

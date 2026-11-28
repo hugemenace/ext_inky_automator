@@ -31,7 +31,7 @@ def ctx_automation_is_running(context: Context) -> bool:
 
 
 # Sculpt Mode binds Ctrl W to `sculpt.face_set_edit`. If the poll fails, Blender passes the key on to that binding.
-FLIP_WIRE_COLOURS: tuple[Check, ...] = (
+FLIP_WIRE_COLORS: tuple[Check, ...] = (
     *OUTSIDE_SCULPT_MODE,
     (ctx_automation_is_running, FLIP_POLL_MESSAGE),
 )

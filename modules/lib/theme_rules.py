@@ -20,13 +20,13 @@
 from typing import Literal, NamedTuple
 
 
-# `INKY` is the colour Inky's theme gives the setting.
+# `INKY` is the color Inky's theme gives the setting.
 Shade = Literal["SHADOW", "TEXT_DIM", "INKY"]
 
 EDIT_SETTINGS = ("wire_edit", "vertex")
 
-# A mesh's wires and vertices are drawn over its surface, so a dark colour shows clearly. A curve or lattice has
-# no surface, so a dark colour is hard to see against the viewport background, and `TEXT_DIM` is used instead.
+# A mesh's wires and vertices are drawn over its surface, so a dark color shows clearly. A curve or lattice has
+# no surface, so a dark color is hard to see against the viewport background, and `TEXT_DIM` is used instead.
 EDIT_MODE_SHADES: dict[str, Shade] = {
     "EDIT_MESH": "SHADOW",
     "EDIT_CURVE": "TEXT_DIM",

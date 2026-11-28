@@ -28,7 +28,7 @@ scenes.record("registered", scenes.registration_snapshot())
 """
 
 
-# Idnames are what keymaps, Quick Favourites and scripts call, and preference names are saved. If either
+# Idnames are what keymaps, Quick Favorites and scripts call, and preference names are saved. If either
 # changes by accident, users lose bindings or settings, so every change has to appear in the snapshot's diff.
 def test_what_the_add_on_registers_matches_the_snapshot(blender: Session, tmp_path: Path) -> None:
     registered = run(blender, SCRIPT, tmp_path).results["registered"]

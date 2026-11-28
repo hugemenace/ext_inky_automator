@@ -35,18 +35,18 @@ def resolve(mode: str, *viewports: object) -> dict[str, str]:
     return rules.resolve(ViewportState(mode, tuple(viewports)))
 
 
-def test_mesh_edit_mode_keeps_dark_edit_colours() -> None:
+def test_mesh_edit_mode_keeps_dark_edit_colors() -> None:
     assert resolve("EDIT_MESH", SOLID) == {"wire": "TEXT_DIM", "wire_edit": "SHADOW", "vertex": "SHADOW"}
 
 
-def test_curve_surface_curves_and_lattice_edit_modes_use_light_edit_colours() -> None:
+def test_curve_surface_curves_and_lattice_edit_modes_use_light_edit_colors() -> None:
     for mode in ("EDIT_CURVE", "EDIT_SURFACE", "EDIT_CURVES", "EDIT_LATTICE"):
         shades = resolve(mode, SOLID)
 
         assert (shades["wire_edit"], shades["vertex"]) == ("TEXT_DIM", "TEXT_DIM"), mode
 
 
-def test_other_modes_use_inkys_edit_colours() -> None:
+def test_other_modes_use_inkys_edit_colors() -> None:
     for mode in ("OBJECT", "SCULPT", "EDIT_ARMATURE", "EDIT_TEXT", "PAINT_WEIGHT"):
         shades = resolve(mode, SOLID)
 
@@ -76,5 +76,5 @@ def test_no_viewports_keeps_wires_light() -> None:
     assert resolve("OBJECT")["wire"] == "TEXT_DIM"
 
 
-def test_inky_has_a_colour_for_every_setting_the_rules_change() -> None:
+def test_inky_has_a_color_for_every_setting_the_rules_change() -> None:
     assert set(resolve("OBJECT", SOLID)) == set(theme.INKY_VALUES)

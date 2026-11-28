@@ -26,5 +26,5 @@ MODES = (
 )
 
 BINDINGS = (
-    Binding(FLIP_LABEL, "view3d.inky_automator_flip_wire_colours", "3D View", "W", modifiers={"ctrl": True}),
+    Binding(FLIP_LABEL, "view3d.inky_automator_flip_wire_colors", "3D View", "W", modifiers={"ctrl": True}),
 )
