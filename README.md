@@ -1,6 +1,6 @@
 # Inky Automator
 
-Inky's viewport defaults and adaptive theme colours
+Companion to Inky with adaptive colors and viewport defaults
 
 Inky Automator is a companion extension for the [Inky](https://extensions.hugemenace.co/inky) theme. It sets up Blender's 3D Viewport the way Inky is designed to be used, with one click, and adjusts a few theme colours as you work, so that wireframes, curves and points stay easy to see against Inky's dark viewport. Install Inky first: Inky Automator does not install or apply the theme.
 

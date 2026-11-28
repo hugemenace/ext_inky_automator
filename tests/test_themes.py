@@ -12,7 +12,7 @@
 #  ▝▏    ▜█▖
 #        ▝█▏
 #
-# Inky Automator: Inky's viewport defaults and adaptive theme colours
+# Inky Automator: Companion to Inky with adaptive colors and viewport defaults
 # Copyright (C) 2026 Tristan S. & Ian J. (Huge Menace)
 # ~~~
 

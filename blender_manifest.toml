@@ -3,7 +3,7 @@ schema_version = "1.0.0"
 id = "inky_automator"
 version = "1.1.0"
 name = "Inky Automator"
-tagline = "Inky's viewport defaults and adaptive theme colours"
+tagline = "Companion to Inky with adaptive colors and viewport defaults"
 maintainer = "Huge Menace <hello@hugemenace.co>"
 type = "add-on"
 
